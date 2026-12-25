@@ -11,7 +11,6 @@ class TiketController extends Controller
 {
     public function index()
     {
-        // User & tamu: pilih lewat event dulu (lihat speaker, baru pilih tiket)
         if (!auth()->check() || !auth()->user()->isAdmin()) {
             return redirect()->route('events.index');
         }
@@ -152,5 +151,35 @@ class TiketController extends Controller
     {
         $transaksis = Transaksi::with(['user', 'tiket.event'])->orderBy('created_at', 'desc')->get();
         return view('tiket.laporan_penjualan', compact('transaksis'));
+    }
+
+    public function apiIndex()
+    {
+        $tikets = Tiket::with('event')->orderBy('id_tiket', 'desc')->get();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Data tiket berhasil diambil',
+            'data'    => $tikets,
+        ], 200);
+    }
+
+    public function apiShow($id)
+    {
+        $tiket = Tiket::with('event')->find($id);
+
+        if (!$tiket) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Tiket tidak ditemukan',
+                'data'    => null,
+            ], 404);
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Detail tiket berhasil diambil',
+            'data'    => $tiket,
+        ], 200);
     }
 }
