@@ -1,26 +1,22 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Data Peserta</title>
-<link rel="stylesheet" href="{{ asset('css/design-crud-peserta.css') }}">
-</head>
-<body>
+@extends('layouts.app')
 
-<body>
-<div class="container">
+@section('title', 'Data Peserta')
 
-    <div class="header">
-        <h1>Data Peserta Event</h1>
-    </div>
+@section('content')
 
-    @if (session('success'))
-        <div class="alert">{{ session('success') }}</div>
+@php $isAdmin = Auth::user()?->role === 'admin'; @endphp
+
+<div class="page-header">
+    <h2>{{ $isAdmin ? 'Data Peserta Event' : 'Biodata Saya' }}</h2>
+
+    @if($isAdmin || $data->isEmpty())
+        <a href="{{ route('peserta.create') }}" class="btn btn-primary">+ Tambah Data</a>
     @endif
+</div>
 
-    <a href="{{ route('peserta.create') }}" class="btn-tambah">+ Tambah Data</a>
-
-    <div class="table-wrap">
-        <table>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
             <tr>
                 <th>No</th>
                 <th>Nama</th>
@@ -28,33 +24,47 @@
                 <th>Instansi / Kampus</th>
                 <th>No. Kontak</th>
                 <th>Email</th>
-                <th>Aksi</th>
+                <th class="text-end">Aksi</th>
             </tr>
-            @forelse ($data as $row)
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $row->nama }}</td>
-                <td>{{ $row->nim }}</td>
-                <td>{{ $row->instansi }}</td>
-                <td>{{ $row->no_kontak }}</td>
-                <td>{{ $row->email }}</td>
-                <td>
-                    <a href="{{ route('peserta.edit', $row->id) }}" class="btn-edit">Edit</a>
-                    <form action="{{ route('peserta.destroy', $row->id) }}" method="post" class="inline"
-                          onsubmit="return confirm('Yakin hapus data ini?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn-hapus">Hapus</button>
-                    </form>
-                </td>
-            </tr>
+        </thead>
+        <tbody>
+            @forelse($data as $p)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $p->nama }}</td>
+                    <td>{{ $p->nim }}</td>
+                    <td>{{ $p->instansi }}</td>
+                    <td>{{ $p->no_kontak }}</td>
+                    <td>{{ $p->email }}</td>
+                    <td class="text-end">
+                        @if($isAdmin)
+                            <a href="{{ route('peserta.edit', $p->id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form action="{{ route('peserta.destroy', $p->id) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Hapus data peserta ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-sm btn-outline-danger">Hapus</button>
+                            </form>
+                        @else
+                            <a href="{{ route('peserta.edit_saya') }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form action="{{ route('peserta.hapus_saya') }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Hapus biodata kamu? Kamu perlu mengisinya lagi sebelum bisa membeli tiket.')">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn btn-sm btn-outline-danger">Hapus</button>
+                            </form>
+                        @endif
+                    </td>
+                </tr>
             @empty
-            <tr><td colspan="7">Belum ada data peserta.</td></tr>
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        {{ $isAdmin ? 'Belum ada data peserta.' : 'Kamu belum mengisi biodata. Klik "+ Tambah Data" untuk mengisinya.' }}
+                    </td>
+                </tr>
             @endforelse
-        </table>
-    </div>
-
+        </tbody>
+    </table>
 </div>
-</body>
-</body>
-</html>
+
+@endsection

@@ -61,10 +61,52 @@ class PesertaController extends Controller
 
         Peserta::create($data);
 
-        return redirect()->route("peserta.index")->with("success", "Data berhasil ditambahkan");
+        // Kalau user datang dari "Beli tiket", kembali ke form beli tadi
+        return redirect()->intended(route("peserta.index"))
+            ->with("success", "Data berhasil ditambahkan");
     }
 
-    // edit, update, destroy hanya bisa dibuka admin (dikunci di route)
+    // ===== USER: kelola biodata milik sendiri =====
+    public function editSaya()
+    {
+        $peserta = Auth::user()->peserta;
+
+        if (!$peserta) {
+            return redirect()->route("peserta.create")
+                ->with("error", "Lengkapi biodata dulu.");
+        }
+
+        return view("peserta.edit_saya", compact("peserta"));
+    }
+
+    public function updateSaya(Request $request)
+    {
+        $peserta = Auth::user()->peserta;
+
+        if (!$peserta) {
+            return redirect()->route("peserta.create");
+        }
+
+        // Data selalu diambil dari akun yang login, jadi tidak bisa mengubah data orang lain
+        $peserta->update($request->validate($this->rules()));
+
+        return redirect()->route("peserta.index")->with("success", "Biodata berhasil diperbarui.");
+    }
+
+    public function hapusSaya()
+    {
+        $peserta = Auth::user()->peserta;
+
+        if (!$peserta) {
+            return redirect()->route("peserta.index");
+        }
+
+        $peserta->delete();
+
+        return redirect()->route("peserta.index")->with("success", "Biodata berhasil dihapus.");
+    }
+
+    // ===== ADMIN: edit, update, destroy (dikunci di route) =====
     public function edit($id)
     {
         $peserta = Peserta::findOrFail($id);

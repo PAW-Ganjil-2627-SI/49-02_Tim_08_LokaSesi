@@ -1,43 +1,69 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>{{ $peserta ? 'Edit' : 'Isi' }} Data Peserta</title>
-<link rel="stylesheet" href="{{ asset('css/design2-peserta.css') }}">
-<style>.error { color: #e0434f; font-size: 13px; margin: -10px 0 12px; }</style>
-</head>
-<body>
+@extends('layouts.app')
 
-<h1>{{ $peserta ? 'Edit Data Peserta' : 'Isi Data Diri Peserta' }}</h1>
+@section('title', $peserta ? 'Edit Data Peserta' : 'Isi Data Peserta')
 
-<form action="{{ $peserta ? route('peserta.update', $peserta->id) : route('peserta.store') }}" method="post">
-  @csrf
-  @if ($peserta)
-      @method('PUT')
-  @endif
+@section('content')
 
-  <label for="nama">Nama lengkap</label>
-  <input type="text" id="nama" name="nama" value="{{ old('nama', $peserta->nama ?? '') }}" required>
-  @error('nama') <div class="error">{{ $message }}</div> @enderror
+<div class="page-header">
+    <h2>{{ $peserta ? 'Edit Data Peserta' : 'Isi Data Diri Peserta' }}</h2>
+</div>
 
-  <label for="nim">ID Mahasiswa/NIM</label>
-  <input type="text" id="nim" name="nim" value="{{ old('nim', $peserta->nim ?? '') }}" required>
-  @error('nim') <div class="error">{{ $message }}</div> @enderror
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form action="{{ $peserta ? route('peserta.update', $peserta->id) : route('peserta.store') }}" method="post">
+                    @csrf
+                    @if ($peserta)
+                        @method('PUT')
+                    @endif
 
-  <label for="instansi">Asal instansi / kampus</label>
-  <input type="text" id="instansi" name="instansi" value="{{ old('instansi', $peserta->instansi ?? '') }}" required>
-  @error('instansi') <div class="error">{{ $message }}</div> @enderror
+                    <div class="mb-3">
+                        <label for="nama" class="form-label">Nama lengkap</label>
+                        <input type="text" id="nama" name="nama"
+                               class="form-control @error('nama') is-invalid @enderror"
+                               value="{{ old('nama', $peserta->nama ?? '') }}" required>
+                        @error('nama') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
 
-  <label for="no_kontak">Nomor kontak</label>
-  <input type="text" id="no_kontak" name="no_kontak" value="{{ old('no_kontak', $peserta->no_kontak ?? '') }}" required>
-  @error('no_kontak') <div class="error">{{ $message }}</div> @enderror
+                    <div class="mb-3">
+                        <label for="nim" class="form-label">ID Mahasiswa/NIM</label>
+                        <input type="text" id="nim" name="nim"
+                               class="form-control @error('nim') is-invalid @enderror"
+                               value="{{ old('nim', $peserta->nim ?? '') }}" required>
+                        @error('nim') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
 
-  <label for="email">Email aktif</label>
-  <input type="email" id="email" name="email" value="{{ old('email', $peserta->email ?? '') }}" required>
-  @error('email') <div class="error">{{ $message }}</div> @enderror
+                    <div class="mb-3">
+                        <label for="instansi" class="form-label">Asal instansi / kampus</label>
+                        <input type="text" id="instansi" name="instansi"
+                               class="form-control @error('instansi') is-invalid @enderror"
+                               value="{{ old('instansi', $peserta->instansi ?? '') }}" required>
+                        @error('instansi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
 
-  <button type="submit">{{ $peserta ? 'Update' : 'Simpan' }}</button>
-  <a href="{{ route('peserta.index') }}">Batal</a>
-</form>
+                    <div class="mb-3">
+                        <label for="no_kontak" class="form-label">Nomor kontak</label>
+                        <input type="text" id="no_kontak" name="no_kontak"
+                               class="form-control @error('no_kontak') is-invalid @enderror"
+                               value="{{ old('no_kontak', $peserta->no_kontak ?? '') }}" required>
+                        @error('no_kontak') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
 
-</body>
-</html>
+                    <div class="mb-4">
+                        <label for="email" class="form-label">Email aktif</label>
+                        <input type="email" id="email" name="email"
+                               class="form-control @error('email') is-invalid @enderror"
+                               value="{{ old('email', $peserta->email ?? '') }}" required>
+                        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">{{ $peserta ? 'Update' : 'Simpan' }}</button>
+                    <a href="{{ route('peserta.index') }}" class="btn btn-outline-secondary">Batal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@endsection
