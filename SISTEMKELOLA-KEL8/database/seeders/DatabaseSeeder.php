@@ -11,16 +11,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admins = [
-            ['name' => 'Dhira',  'email' => 'dhira@admingmail.com'],
-            ['name' => 'Firsya', 'email' => 'firsya@admingmail.com'],
-            ['name' => 'Naufal', 'email' => 'naufal@admingmail.com'],
-            ['name' => 'Cannava', 'email' => 'cannava@admingmail.com'],
+            ['name' => 'Admin',  'email' => 'admin@gmail.com'],
         ];
 
         foreach ($admins as $admin) {
             $user = User::firstOrNew(['email' => $admin['email']]);
             $user->name = $admin['name'];
-            $user->password = Hash::make('kelompok8');
+            $user->password = Hash::make('12345678');
             $user->role = 'admin';
             $user->save();
         }

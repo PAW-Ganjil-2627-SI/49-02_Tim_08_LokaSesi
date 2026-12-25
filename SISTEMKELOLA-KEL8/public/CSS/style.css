@@ -1,0 +1,167 @@
+:root {
+    --warna-utama: #4f46e5;
+    --warna-utama-gelap: #4338ca;
+    --warna-latar: #f4f6fb;
+    --warna-teks: #1f2937;
+    --warna-teks-redup: #6b7280;
+    --radius: 12px;
+    --bayangan: 0 2px 12px rgba(31, 41, 55, 0.07);
+
+    --bs-primary: var(--warna-utama);
+    --bs-primary-rgb: 79, 70, 229;
+}
+
+html, body { height: 100%; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+}
+
+main { flex: 1; }
+
+/* Navbar */
+.navbar-app {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+.navbar-app .navbar-brand { font-weight: 700; letter-spacing: 0.3px; }
+.navbar-app .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    margin: 0 2px;
+}
+.navbar-app .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.navbar-app .nav-link.active { color: #fff; background: rgba(255, 255, 255, 0.18); }
+
+.user-chip { display: flex; flex-direction: column; line-height: 1.2; text-align: right; }
+.user-chip .user-name { color: #fff; font-weight: 600; font-size: 0.9rem; }
+.user-chip .user-role { color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; }
+
+/* Judul halaman */
+h1, h2, h3, .page-title { font-weight: 700; }
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+.page-header h2 { margin: 0; font-size: 1.5rem; }
+
+/* Kartu */
+.card {
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--bayangan);
+}
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #eef0f4;
+    font-weight: 600;
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+}
+a.card { color: inherit; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+a.card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(79, 70, 229, 0.18); }
+
+/* Kartu statistik dashboard */
+.stat-card .stat-angka { font-size: 2rem; font-weight: 700; color: var(--warna-utama); line-height: 1; }
+.stat-card .stat-label { color: var(--warna-teks-redup); font-size: 0.85rem; margin-top: 0.35rem; }
+
+/* Tombol */
+.btn { border-radius: 8px; font-weight: 500; }
+.btn-primary {
+    --bs-btn-bg: var(--warna-utama);
+    --bs-btn-border-color: var(--warna-utama);
+    --bs-btn-hover-bg: var(--warna-utama-gelap);
+    --bs-btn-hover-border-color: var(--warna-utama-gelap);
+    --bs-btn-active-bg: var(--warna-utama-gelap);
+    --bs-btn-active-border-color: var(--warna-utama-gelap);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--warna-utama);
+    --bs-btn-border-color: var(--warna-utama);
+    --bs-btn-hover-bg: var(--warna-utama);
+    --bs-btn-hover-border-color: var(--warna-utama);
+}
+
+/* Tabel */
+.table {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--bayangan);
+    margin-bottom: 0;
+}
+.table > thead > tr > th {
+    background: #eef0ff;
+    color: #3730a3;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 0;
+    padding: 0.85rem 1rem;
+    white-space: nowrap;
+}
+.table > tbody > tr > td { padding: 0.8rem 1rem; vertical-align: middle; }
+.table-hover > tbody > tr:hover > * { background: #f7f8ff; }
+
+/* Form */
+.form-label { font-weight: 600; font-size: 0.9rem; }
+.form-control, .form-select {
+    border-radius: 8px;
+    border-color: #d9dce3;
+    padding: 0.55rem 0.8rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--warna-utama);
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+}
+
+/* Alert & badge */
+.alert { border: 0; border-radius: var(--radius); box-shadow: var(--bayangan); }
+.badge { font-weight: 500; padding: 0.4em 0.7em; border-radius: 6px; }
+
+/* Halaman login/register */
+.auth-card { max-width: 420px; margin: 3rem auto; }
+
+/* Footer */
+.app-footer {
+    text-align: center;
+    padding: 1.25rem 0;
+    color: var(--warna-teks-redup);
+    font-size: 0.85rem;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+/* Paginasi */
+.pagination { --bs-pagination-active-bg: var(--warna-utama); --bs-pagination-active-border-color: var(--warna-utama); }
+
+/* Daftar event (kartu) */
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+.wrapper .card { overflow: hidden; padding-bottom: 1rem; }
+.wrapper .card > *:not(.event-image-placeholder) { margin-left: 1rem; margin-right: 1rem; }
+.event-image-placeholder {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    color: var(--warna-utama);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+}
